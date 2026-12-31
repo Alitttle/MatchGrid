@@ -1,0 +1,211 @@
+/* Shared authenticated workspace. The public site has its own type and colour system. */
+:root:has(.shell,.admin-shell) {
+  --signal:#285ee8;
+  --navy:#162e53;
+  --accent-soft:#e7f0ff;
+  --edge:0 1px 3px #142e5010,0 0 0 1px #1f47700a;
+  --on-signal:#fff;
+  --ink:#152644;
+  --primary:#285ee8;
+  --primary-hover:#194bc5;
+  --page:#f4f7fb;
+  --raised:#f4f7fb;
+  --active:#e6ecf6;
+  --text-secondary:#3d5069;
+  --line:#dfe6f0;
+  --rule:#eaf0f6;
+  --border:#d2dce9;
+  --link:#1f50c3;
+  --soft:#edf3ff;
+  --a:var(--link);
+  --sub:#536985;
+  --muted:#5d718b;
+  --amber:#9a480d;
+  --brand-ai-bg:#eef4ff;
+  --brand-ai-text:#264b8d;
+  --overlay:rgb(13 36 66 / 35%);
+  --button:10px;
+  --r:18px;
+  --gap:18px;
+  --card-pad:22px;
+  --pad:clamp(20px,2.4vw,40px);
+  --rail:100px;
+  --bar:74px;
+  --ease:cubic-bezier(.2,.83,.19,1);
+  color:var(--ink);
+}
+:root:has(.admin-shell){--word-blue:var(--signal)}
+:root:has(.shell,.admin-shell) :focus-visible{outline-color:#285ee8}
+:root:has(.shell,.admin-shell) [tabindex="-1"]:focus{outline:none}
+:root:has(.shell,.admin-shell) :is(input,select,textarea):focus-visible{outline-color:#ccddff;border-color:#285ee8}
+:is(.shell,.admin-shell) button:is(.major,.primary,.bare),.admin-shell .account a{border-radius:999px}
+:is(.shell,.admin-shell) button.primary{padding-inline:18px}
+:is(.shell,.admin-shell) button.primary:disabled{background:#e7edf5;color:#506380}
+:is(.shell,.admin-shell) :is(.card,.tablecard){border:0;box-shadow:var(--edge)}
+:is(.shell,.admin-shell) .inset{border-radius:14px}
+:is(.shell,.admin-shell) .badge{border-radius:999px}
+:is(.shell,.admin-shell) .notice:not(.good,.ok-notice,.gray,.warn){background:#eaf2ff;color:#284d85;border-radius:14px}
+:is(.shell,.admin-shell) .error{border-radius:14px}
+:is(.shell,.admin-shell) .toast{border-radius:999px;background:var(--navy);box-shadow:0 9px 24px #12345820}
+.toast svg{color:#90e3c2}
+:is(.shell,.admin-shell) dialog:not(.sheet){border-radius:var(--r)}
+:is(.shell,.admin-shell) button.bare:enabled:hover{color:var(--ink)}
+:is(.shell,.admin-shell) :is(h1,h2,h3){color:var(--ink);font-weight:695}
+:is(.shell,.admin-shell) h1{font-size:clamp(26px,2.05vw,34px)}
+:is(.shell,.admin-shell) h2{font-weight:670}
+:is(.shell,.admin-shell) h3{font-size:17px;font-weight:655}
+:is(.shell,.admin-shell) .brand{letter-spacing:-.02em}
+:is(.shell,.admin-shell) :is(.board-filters,.filters) :is(select,input:not([type=checkbox]),button){border-radius:999px}
+:where(.shell,.admin-shell) .tabs button.on,:where(.shell,.admin-shell) .tabs button[aria-current=page]{border-color:var(--signal)}
+:where(.shell,.admin-shell) .tabs button:hover{color:var(--ink)}
+.shell .content{padding-top:27px}
+@media(min-width:960px){
+  .shell .content:has(.overview){padding-bottom:6px}
+}
+.shell .skip{z-index:12}
+@media(min-width:1050px){
+  .shell .content{padding-left:clamp(15px,1.6vw,30px)}
+  .shell .workspace-bar .tools{padding-left:clamp(15px,1.6vw,30px)}
+  .shell.fold{--rail:64px}
+}
+@media(max-width:1049px){
+  .shell .content{padding-top:18px}
+}
+@media(max-width:639px){
+  :root:has(.shell,.admin-shell){
+    --pad:16px;
+    --gap:13px;
+    --card-pad:16px;
+    --r:17px;
+    --bar:56px;
+  }
+  .shell .content{padding-top:13px}
+  :is(.shell,.admin-shell) h1{font-size:22px}
+  :is(.shell,.admin-shell) h3{font-size:16px}
+  :is(.shell,.admin-shell) button.primary{padding-inline:13px}
+  :is(.shell,.admin-shell) .toast{max-width:calc(100% - 26px)}
+}
+@media(prefers-reduced-motion:no-preference){
+  #workspace{transition:margin .34s var(--ease)}
+  :is(.shell,.admin-shell) :is(button,a,select,input,textarea){transition:color .17s,background-color .18s,border-color .18s,outline-color .18s,transform .23s var(--ease)}
+  :is(.shell,.admin-shell) button:enabled:active{opacity:1;transform:scale(.975)}
+  :is(.shell,.admin-shell) button:is(.primary,.major):enabled:hover{transform:translateY(-1px)}
+  :is(.shell,.admin-shell) button:is(.primary,.major):enabled:active{transform:translateY(0) scale(.968)}
+  :is(.shell,.admin-shell) dialog[open]{animation:tray-open .27s var(--ease)}
+  :is(.shell,.admin-shell) dialog[open]::backdrop{animation:fade-in .22s ease-out}
+  :is(.shell,.admin-shell) dialog.sheet[open]{animation:sheet-open .34s var(--ease)}
+  :is(.shell,.admin-shell) .toast{animation:lift-toast .38s var(--ease)}
+  :is(.shell,.admin-shell) .toast svg{animation:check-in .45s var(--spring)}
+  .shell .board-headline,.shell .return-bar,.shell .tablecard:not(.compact),.admin-shell .platform main>.heading{animation:page-head .29s var(--ease)}
+  .shell .skeleton{animation:fade-in .15s .16s backwards}
+  @keyframes tray-open{from{opacity:.1;transform:translateY(10px) scale(.99)}}
+  @keyframes sheet-open{from{opacity:.38;transform:translateX(44px)}}
+  @keyframes fade-in{from{opacity:0}}
+  @keyframes page-head{from{opacity:.45;translate:0 5px}}
+  @keyframes lift-toast{from{opacity:0;translate:0 15px}}
+  @keyframes check-in{from{opacity:.5;transform:rotate(-25deg) scale(.5)}}
+}
+@media(prefers-reduced-motion:reduce){
+  :is(.shell,.admin-shell),:is(.shell,.admin-shell) *{transition:none!important;animation:none!important;scroll-behavior:auto!important}
+}
+
+/* The platform and the separate rule manager share one navigation surface. */
+.admin-shell{--bar:89px;--panel-width:1480px;--nav-size:58px}
+.admin-ceiling{position:sticky;top:0;z-index:6;background:var(--page)}
+.admin-ceiling .admin-bar{width:100%;max-width:var(--panel-width);padding:19px var(--pad) 12px;gap:clamp(20px,2.6vw,42px);border:0;margin:auto;background:none;position:static}
+.admin-bar .brand{flex:none}
+.admin-bar .account{flex:none;gap:10px}
+.admin-bar .account b{max-width:122px;display:block}
+.admin-bar .account .avatar{background:var(--accent-soft);color:var(--link);width:42px;height:42px;font-size:16px}
+.admin-bar .account a{color:var(--ink);text-decoration:none;background:white;padding:9px 14px;margin:0 3px}
+.admin-bar .account a:hover{background:var(--active)}
+.admin-bar .account .bare{width:38px;height:38px}
+.admin-bar .account .pending-dot{background:var(--signal);width:8px;height:8px;display:block;border-radius:50%}
+.admin-menu{flex:1;min-width:0}
+.admin-menu nav{position:relative;display:grid;grid-template-columns:repeat(var(--steps),minmax(0,1fr));align-items:center;isolation:isolate;margin:auto;min-width:0;height:var(--nav-size);background:var(--navy);border-radius:999px;gap:0;border:0;padding:0;overflow:visible}
+.admin-menu nav::before{content:"";position:absolute;inset:0 auto 0 0;width:calc(100% / var(--steps));box-sizing:border-box;transform:translateX(calc(100% * var(--position)));border:7px solid transparent;border-radius:999px;background:var(--signal) content-box;z-index:-1}
+.admin-menu nav button{position:relative;background:none;display:flex;justify-content:center;align-items:center;gap:9px;padding:0;border:0;min-height:100%;font-size:14px;color:#e6efff;font-weight:490;line-height:1.3}
+.admin-menu nav button:enabled:hover{background:none;color:white}
+.admin-menu nav button[aria-pressed=true],.admin-menu nav button[aria-pressed=true]:hover{color:white;font-weight:640;background:none}
+.admin-menu nav button:disabled{cursor:progress;background:none}
+.admin-menu nav button:focus-visible{outline:2px solid #fff;outline-offset:-5px;border-radius:999px}
+.admin-menu nav button i{position:absolute;top:13%;right:11%;background:#9cceff;height:7px;width:7px;border-radius:50%}
+.admin-menu nav button[aria-pressed=true] i{background:#fff;top:20%}
+.admin-menu .short{display:none}
+.admin-shell #rule-menu nav{max-width:760px}
+.admin-shell .admin-main,.admin-shell .platform{max-width:var(--panel-width);margin:auto;padding:28px var(--pad) 36px}
+.admin-shell :is(.heading,.admin-head){margin-bottom:12px;gap:12px}
+.admin-shell :is(.heading,.admin-head) h1{display:flex;gap:.27em;align-items:center;font-size:clamp(28px,2.5vw,32px);font-weight:720;letter-spacing:-.03em;line-height:1.2}
+.admin-shell :is(.heading,.admin-head) p{font-size:14px;margin-top:9px}
+.admin-shell :is(.heading,.admin-head)>button{min-height:41px;padding:0 15px;border-radius:999px;border-color:var(--line)}
+.admin-shell>.error{max-width:var(--panel-width);margin:6px auto}
+:root:has(.admin-shell){scroll-padding-top:100px}
+@media(min-width:960px) and (max-height:865px){
+  :root:has(.admin-shell){--gap:13px;--card-pad:18px}
+  .admin-shell{--bar:79px}
+  .admin-ceiling .admin-bar{padding-block:13px 8px}
+  .admin-shell .admin-main,.admin-shell .platform{padding-block:16px 24px}
+  .admin-shell :is(.heading,.admin-head){margin-bottom:4px}
+  .admin-shell :is(.heading,.admin-head) p{margin-top:6px}
+  .shell .content:has(.overview){padding-top:16px;--gap:12px;padding-bottom:8px}
+}
+@media(min-width:960px) and (max-height:745px),(min-width:960px) and (max-width:1150px) and (max-height:780px){
+  .admin-shell .platform{padding-block:10px}
+}
+@media(max-width:1160px){
+  .admin-bar .brand{font-size:16px;gap:6px}
+  .admin-menu nav button{gap:6px;font-size:13px}
+  .admin-bar .account .avatar{display:none}
+}
+@media(max-width:1030px){
+  .admin-bar .brand .wordmark{display:none}
+  .admin-menu nav button{gap:5px}
+  .admin-bar .account{gap:7px}
+}
+@media(max-width:899px){
+  .admin-menu nav button svg{display:none}
+  .admin-bar .account>div{display:none}
+  .admin-bar .account .avatar{width:37px;height:37px;background:white;color:var(--ink);display:grid}
+}
+@media(max-width:739px){
+  .admin-shell{--bar:114px;--nav-size:56px}
+  .admin-ceiling .admin-bar{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:4px 12px;padding:5px var(--pad) 7px}
+  .admin-menu{grid-column:1/-1;grid-row:2}
+  .admin-bar .account{gap:5px}
+  .admin-bar .account .avatar{display:none}
+  .admin-bar .account>div,.admin-bar .account small,.admin-bar .brand .wordmark{display:block}
+  .admin-bar .account b{display:none}
+  .admin-bar .account a{font-size:12px;padding:7px 10px}
+  .admin-menu nav button{font-size:13px}
+  .admin-menu nav button i{right:8%;top:13%}
+  .admin-shell .admin-main,.admin-shell .platform{padding-top:14px}
+  .admin-shell :is(.heading,.admin-head){margin-bottom:0}
+  .admin-shell :is(.heading,.admin-head) h1{font-size:25px}
+  .admin-shell :is(.heading,.admin-head) p{display:none}
+  :root:has(.admin-shell){scroll-padding-top:128px}
+}
+@media(max-width:585px){
+  #platform-menu .long{display:none}
+  #platform-menu .short{display:inline}
+  #platform-menu nav button{flex-direction:column;gap:3px;font-size:12px}
+  #platform-menu nav button svg{display:block}
+  .admin-menu nav::before{border-width:4px}
+  .admin-menu nav button:focus-visible{outline-offset:-3px}
+  .admin-shell :is(.heading,.admin-head)>button{font-size:13px;padding-inline:12px}
+  .admin-shell :is(.heading,.admin-head) h1{font-size:23px}
+  .admin-bar .account>div{display:none}
+}
+@media(max-width:362px){
+  .admin-bar .brand{font-size:14px;gap:5px}
+  .admin-bar .brand img{width:22px;height:22px}
+  .admin-bar .account{gap:3px}
+  #rule-menu nav button{font-size:12px;gap:1px}
+}
+@media(prefers-reduced-motion:no-preference){
+  .admin-menu nav::before{transition:transform .38s var(--ease)}
+  .admin-menu nav button svg{transition:transform .28s var(--spring)}
+  .admin-menu nav button:enabled:hover svg{transform:translateY(-2px)}
+  .admin-menu nav button i{animation:check-in .3s var(--spring)}
+  .platform .admin-panels>div,.platform .admin-panels>form,.admin-page>div.stack,.admin-page>.config-grid{animation:show-panel .3s var(--ease)}
+  @keyframes show-panel{from{opacity:.45;translate:0 8px}}
+}

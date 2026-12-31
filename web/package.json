@@ -1,0 +1,25 @@
+{
+	"name": "xinghe-hiring",
+	"private": true,
+	"type": "module",
+	"scripts": {
+		"build": "vue-tsc --noEmit && vite build",
+		"check": "node check.mjs",
+		"check:site": "node site-check.mjs"
+	},
+	"dependencies": {
+		"@fontsource-variable/inter": "^5.3.2",
+		"@fontsource-variable/noto-sans-sc": "^5.3.2",
+		"gsap": "^3.15.1",
+		"lucide-vue-next": "^0.468.0",
+		"vue": "^3.5.13"
+	},
+	"devDependencies": {
+		"@vitejs/plugin-vue": "^6.0.1",
+		"jsrepo": "^3.8.5",
+		"playwright-core": "^1.56.1",
+		"typescript": "~5.9.3",
+		"vite": "^7.2.2",
+		"vue-tsc": "^3.1.5"
+	}
+}

@@ -1,0 +1,17 @@
+@import '@fontsource-variable/inter/index.css';
+@import '@fontsource-variable/noto-sans-sc/index.css';
+
+:root {
+  --spring:cubic-bezier(.21,1.42,.35,1);
+  --font-ui:"Inter Variable","Noto Sans SC","PingFang SC","Noto Sans SC Variable","Microsoft YaHei",sans-serif;
+  --font-display:var(--font-ui);
+  font-family:var(--font-ui);
+  font-kerning:normal;
+  -webkit-font-smoothing:antialiased;
+  --brand-primary:#2563eb; --brand-primary-hover:#1d4ed8;
+  --brand-ai-bg:#edf3ff; --brand-ai-text:#244ca0;
+  --text-primary:#111827; --text-secondary:#374151; --text-muted:#64748b;
+  --bg-canvas:#f8fafc; --bg-surface:white; --border-subtle:#e2e8f0;
+  --status-success:#059669; --status-warning:#d97706; --status-danger:#dc2626;
+  font-variant-numeric:tabular-nums;
+}

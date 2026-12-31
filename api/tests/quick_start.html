@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>选择体验角色 · MatchGrid</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f4f7fb;color:#162e53;font:15px/1.55 "Microsoft YaHei","PingFang SC",sans-serif}
+main{max-width:1000px;margin:auto;padding:clamp(24px,5vw,70px) 28px 36px}
+header,.brand,.actions,button,label,footer{display:flex;align-items:center;gap:10px}
+header,footer{justify-content:space-between}
+.brand{font:750 23px/1.2 Arial,sans-serif;letter-spacing:-1px}
+.brand svg{width:32px}
+.brand span{color:#285ee8}
+button:enabled:hover b,a{color:#1c53ce}
+header small{font-size:14px;color:#485775}
+h1{font-size:clamp(28px,3vw,42px);letter-spacing:-1.2px;margin:56px 0 8px;line-height:1.4}
+p{margin:0;color:#4a576b}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:32px 0}
+button{width:100%;min-width:0;border:1px solid #dce2ed;border-radius:18px;background:white;padding:22px;text-align:left;cursor:pointer;font:inherit;color:inherit;gap:16px}
+button:first-child{border-color:#c5d7ff}
+button:enabled:hover{border-color:#285ee8;background:#fafdff}
+button:enabled:hover svg{color:#285ee8}
+@media(prefers-reduced-motion:no-preference){
+ button{transition:background-color .17s,border-color .17s,transform .15s}
+ button svg{transition:transform .18s,color .18s}
+ button:enabled:hover svg{transform:translateX(3px)}
+ button:enabled:active{transform:scale(.992)}
+}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #245bcb;outline-offset:3px}
+button:disabled{opacity:.6;cursor:progress}
+button:last-child{grid-column:1/-1}
+button b,button small{display:block}
+button b{font-size:18px;font-weight:600}
+button small{font-size:14px;color:#57647a;margin-top:5px}
+i{font-style:normal;font-weight:600;background:#edf2ff;color:#2454b4;width:42px;height:42px;flex:none;display:grid;place-items:center;border-radius:50%}
+button:nth-child(2) i{background:#f0ebfa;color:#554796}
+button:nth-child(3) i{background:#eaf2ed;color:#2d634a}
+button:nth-child(4) i{background:#eef0f4;color:#384258}
+button:last-child i{background:#162e53;color:#fff}
+button svg{margin-left:auto;color:#65738b;width:20px;flex:none}
+footer{margin-top:32px;gap:18px;flex-wrap:wrap}
+a{text-decoration:none}
+a:hover{text-decoration:underline}
+label{margin-top:24px;flex-wrap:wrap}
+input{font:inherit;border:1px solid #a4b1c4;border-radius:6px;padding:10px 12px;width:min(100%,330px)}
+[hidden]{display:none!important}
+[role=alert]{color:#ac3827;margin:12px 0}
+@media(max-width:720px){
+ main{padding:24px 18px}
+ h1{margin-top:36px}
+ .grid{grid-template-columns:1fr;margin:22px 0;gap:10px}
+ button{padding:16px 13px;gap:11px}
+ button b{font-size:16px}
+ button small,footer p{font-size:13px}
+ i{width:34px;height:34px;font-size:14px}
+ .brand{font-size:20px}
+ header small{font-size:12px}
+}
+</style>
+</head>
+<body>
+<main>
+  <header><div class="brand"><!--mark--><div>Match<span>Grid</span></div></div><small>本机体验 · 虚构数据</small></header>
+  <h1>选择你想体验的角色</h1>
+  <p>可以先选招聘专员，点陈静的姓名核验简历。想看管理后台，选下方的平台管理。</p>
+  <label hidden id="credentials">演示密码<input id="secret" type="password" autocomplete="off" placeholder="启动窗口中显示的本次密码"></label>
+  <p role="alert" hidden id="problem"></p>
+  <div class="grid" id="roles"></div>
+  <footer>
+    <p>仅使用本地规则。请勿上传真实简历或填写真实联系方式。</p>
+    <div class="actions"><a href="/">产品首页</a>　<a href="/workbench">常规登录</a></div>
+  </footer>
+</main>
+<script>
+const supplied=location.hash.slice(1)
+history.replaceState(null,'',location.pathname)
+const credentials=document.getElementById('credentials'),secret=document.getElementById('secret')
+const problem=document.getElementById('problem'),grid=document.getElementById('roles')
+if(!supplied)credentials.hidden=false
+const choices=[
+  ['chen','陈','招聘专员','上传简历、对照候选人，跟进录用和到岗'],
+  ['liu','刘','招聘经理','审核岗位、分配专员，复核改分和推荐'],
+  ['wang','王','需求提出人','新建需求、修订岗位标准，查看到岗进度'],
+  ['li','李','部门选人者','查看送达的推荐，选择面试并登记反馈'],
+  ['admin','管','平台管理','调整企业外观、评分模板和超时提醒，查看预约线索']
+]
+const detail='<svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6" fill="none" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>'
+function explain(message){
+  problem.hidden=false
+  problem.textContent=message
+}
+for(const [username,initial,role,desc] of choices){
+  const button=document.createElement('button')
+  button.type='button'
+  button.setAttribute('aria-label',role)
+  button.innerHTML='<i aria-hidden="true">'+initial+'</i><span><b>'+role+'</b><small>'+desc+'</small></span>'+detail
+  grid.append(button)
+  button.addEventListener('click',async()=>{
+    const password=credentials.hidden?supplied:secret.value
+    if(!password){explain('请先输入启动窗口中的演示密码。');secret.focus();return}
+    problem.hidden=true
+    for(const control of grid.children)control.disabled=true
+    try{
+      const response=await fetch('/api/v1/login',{method:'POST',headers:{'Content-Type':'application/json','X-XH-Request':'1'},
+        body:JSON.stringify({username,password})})
+      if(response.ok){
+        secret.value=''
+        try{const c=new BroadcastChannel('matchgrid-session');c.postMessage('changed');c.close()}catch{}
+        location.href=username==='admin'?'/admin':'/workbench'
+        return
+      }
+      credentials.hidden=false
+      explain(response.status===401?'请核对本次演示密码。':'暂时无法登录，请重试。')
+      secret.focus()
+    }catch{explain('演示服务未连接。请检查启动窗口是否还在运行。')}
+    finally{for(const control of grid.children)control.disabled=false}
+  })
+}
+</script>
+</body>
+</html>

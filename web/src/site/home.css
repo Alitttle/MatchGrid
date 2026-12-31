@@ -1,0 +1,267 @@
+/* 仅公开首页加载。招聘及管理界面的色板、字体和布局独立。 */
+:root {
+  /* 有中文系统字体时优先使用，缺字仍由项目内置字体补足。 */
+  --font-ui:"Inter Variable","Noto Sans SC","PingFang SC","Microsoft YaHei","Noto Sans SC Variable",sans-serif;
+  --ink:#101e32;
+  --body:#3b4b60;
+  --blue:var(--brand-primary);
+  --ocean:#0b213c;
+  --wash:#f3f6fa;
+  --tint:#e4edff;
+  --on-dark:#d7e3f4;
+  --light-blue:#a4c9ff;
+  --warning:#a82a22;
+  --gutter:clamp(32px,7vw,144px);
+  --width:1392px;
+  --bar-height:76px;
+  --flow-gap:clamp(32px,4.5vw,84px);
+  --space:clamp(84px,7.6vw,136px);
+  --display:clamp(52px,5vw,90px);
+  --title:clamp(38px,3.28vw,60px);
+  --subtitle:clamp(22px,1.72vw,30px);
+  --copy:clamp(17px,1.25vw,20px);
+  --ease:cubic-bezier(.22,1,.36,1);
+  font-size:16px;line-height:1.65;
+  color:var(--ink);
+  background:white;
+  scroll-padding-top:var(--bar-height);
+}
+:where(h1,h2,h3,p,figure,dl,dd,ol) {margin:0}
+ol {list-style:none;padding:0}
+a {text-decoration:none;color:inherit}
+button,input,textarea {font:inherit;color:inherit}
+button {border:0;background:transparent;cursor:pointer;padding:0}
+button:disabled {cursor:default;opacity:.6}
+:focus-visible {outline:3px solid var(--blue);outline-offset:4px}
+img {display:block;max-width:100%}
+svg.lucide {stroke-width:1.85;flex:none}
+h1,h2,h3 {font-family:var(--font-display);font-weight:640;line-height:1.25;text-wrap:balance}
+h2 {font-size:var(--title);letter-spacing:-.035em}
+h3,.questions dt,.handoff dt {font-size:var(--subtitle);font-weight:620;letter-spacing:-.016em}
+p,dd {font-size:var(--copy);color:var(--body);line-height:1.8;text-wrap:pretty}
+small {font-size:14px}
+.wrap {width:min(var(--width),100% - var(--gutter) * 2);margin-inline:auto}
+/* 跳转到下一段后，胶囊顶部不会露出上一段被切开的文字或按钮。 */
+.block {padding-block:var(--space) max(var(--space),var(--bar-height))}
+.chapter {display:grid;grid-template-columns:42fr 58fr;gap:var(--flow-gap)}
+.brand {display:inline-flex;align-items:center;gap:9px;font-size:23px}
+.brand img {width:36px;height:auto}
+.btn {
+  display:inline-flex;align-items:center;justify-content:center;gap:18px;
+  min-height:54px;padding:0 28px;border-radius:100px;
+  color:white;background:var(--blue);font-weight:570;font-size:17px;white-space:nowrap;
+}
+.btn:not(:disabled):is(:hover,:focus-visible) {background:var(--brand-primary-hover)}
+
+/* 封面。宽屏保留车间的纵深，窄屏把人物和文字分上下两层。 */
+.hero {
+  position:relative;isolation:isolate;display:grid;align-items:center;
+  min-height:clamp(550px,43.5vw,860px);overflow:hidden;
+  color:white;background:#0a1929;
+}
+.cover,.hero::after {position:absolute;inset:0;width:100%;height:100%;z-index:-2}
+.cover {object-fit:cover;object-position:70% 22%}
+.hero::after {
+  content:"";z-index:-1;
+  background:linear-gradient(90deg,rgba(3,14,28,.58) 0%,rgba(3,14,28,.56) 40%,rgba(3,14,28,.27) 52%,rgba(3,14,28,0) 69%); /* taste-skill-ignore 可读性所需的中性色照片遮罩 */
+}
+.lead {padding-block:60px}
+.pitch h1 {font-size:var(--display);line-height:1.18;letter-spacing:-.031em;font-weight:630}
+.pitch h1 span {display:block;width:fit-content}
+.pitch h1 > span {overflow:hidden;padding-block:.05em;margin-block:-.05em}
+.pitch p {color:#fbfcff;line-height:1.85;margin:clamp(24px,2vw,36px) 0 clamp(32px,2.65vw,48px);font-size:clamp(18px,1.43vw,23px);max-width:25em;text-wrap:balance}
+.pitch p span {display:block}
+.pitch .btn {background:white;color:var(--ink)}
+.pitch .btn:is(:hover,:focus-visible) {color:var(--brand-primary-hover);background:var(--tint)}
+.pitch .btn:focus-visible,.site-footer a:focus-visible {outline-color:white}
+
+/* 三段在同一页展开。窄屏保留横向图组，流程文字从上往下。 */
+.process {padding-top:calc(var(--space) * .82)}
+.process h2 {margin-bottom:clamp(36px,3.7vw,64px)}
+.sequence,.process ol {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,1.65vw,32px)}
+.frame {aspect-ratio:1.82;overflow:hidden;background:var(--wash)}
+.frame img {width:100%;height:100%;object-fit:cover}
+.frame:first-child img {object-position:50% 35%}
+.frame:nth-child(2) img {object-position:50% 27%}
+.frame:last-child img {object-position:50% 58%}
+.process li {padding-right:clamp(8px,1.35vw,26px);margin-top:clamp(24px,2vw,34px)}
+.process p {margin-top:14px}
+
+/* 同一项岗位要求、原文和核实问题完整对照。 */
+.analysis,.site-footer {background:var(--ocean);color:white}
+.analysis h2 {line-height:1.36}
+.analysis p {margin-top:24px;max-width:24em}
+.analysis p {color:var(--on-dark)}
+.evidence {align-self:center}
+.evidence figcaption {font-size:var(--subtitle);font-weight:560}
+.evidence dl {margin-top:22px;display:grid;gap:20px}
+.evidence dl>div {display:grid;grid-template-columns:6.6em 1fr;font-size:var(--copy);line-height:1.8}
+.evidence dt {color:var(--light-blue)}
+.evidence dd {color:white}
+.evidence em {font-style:normal;font-weight:660;color:var(--light-blue)}
+
+/* 将协作动作和入职场景一起呈现。 */
+.progress {align-items:center;gap:clamp(42px,6.7vw,112px)}
+.arrival {overflow:hidden;aspect-ratio: 1 / 1.08;background:var(--wash)}
+.arrival img {width:100%;height:100%;object-fit:cover;object-position:50% 42%}
+.handoff dl {display:grid;gap:clamp(24px,2.3vw,42px);margin-top:clamp(28px,2.7vw,48px)}
+.handoff dt {line-height:1.44}
+.handoff dd {max-width:31em;margin-top:8px}
+
+/* 所有答案始终展开。 */
+.questions {background:var(--wash)}
+.questions h2 {align-self:start}
+.questions dl {display:grid;gap:clamp(32px,2.8vw,48px)}
+.questions dt {line-height:1.45}
+.questions dd {margin-top:10px;max-width:36em}
+
+/* 页尾 */
+.site-footer {--word-ink:white;--word-blue:var(--light-blue);padding:64px 0 32px}
+.footer-main,.footer-base,.site-footer nav,.site-footer nav a,.back {display:flex;align-items:center}
+.footer-main {align-items:flex-start;gap:clamp(56px,9vw,180px)}
+.site-footer .brand {margin-right:auto;gap:12px;font-size:28px}
+.site-footer .brand img {width:44px;filter:brightness(0) invert(1)}
+.site-footer nav {flex-direction:column;align-items:flex-start;gap:10px}
+.site-footer nav a,.back {gap:8px;min-height:32px}
+.site-footer nav:first-of-type {display:grid;grid-template-columns:auto auto;column-gap:clamp(30px,4vw,84px)}
+.site-footer a:not(.brand):hover {color:var(--light-blue)}
+.footer-base {margin-top:64px;color:var(--on-dark);gap:24px;font-size:14px;flex-wrap:wrap}
+.back {margin-left:auto}
+
+@media(max-width:1150px) {
+  :root {--gutter:5vw;--space:80px;--flow-gap:36px}
+  .cover {object-position:72% center}
+  .hero::after {background:linear-gradient(90deg,rgba(3,14,28,.64) 10%,rgba(3,14,28,.61) 45%,rgba(3,14,28,0) 69%)} /* taste-skill-ignore 可读性所需的中性色照片遮罩 */
+  .analysis .chapter {grid-template-columns:40fr 60fr}
+  .process li {padding-right:4px}
+  .progress {gap:var(--flow-gap)}
+  .arrival {aspect-ratio:4/5}
+  .handoff dt {font-size:21px}
+}
+@media(max-width:960px) {
+  :root {--bar-height:65px;--title:34px;--subtitle:20px;--space:64px;--flow-gap:28px;--display:clamp(42px,5.45vw,52px);--copy:16px}
+  .brand {font-size:20px;gap:7px}
+  .brand img {width:30px}
+  .hero {min-height:clamp(440px,54vw,515px)}
+  .cover {object-position:73% 50%}
+  .pitch p {font-size:16px;max-width:22em}
+  .btn {min-height:48px;padding-inline:22px;font-size:16px}
+  .sequence,.process ol {gap:16px}
+  .process p {margin-top:10px}
+  .analysis .chapter,.questions .chapter {grid-template-columns:1fr;gap:32px}
+  .analysis h2 br {display:none}
+  .analysis p {margin:12px 0 0;max-width:none}
+  .progress {grid-template-columns:35fr 65fr}
+  .arrival {aspect-ratio:auto;height:100%;position:relative}
+  .arrival img {position:absolute}
+  .handoff dt {font-size:20px}
+  .handoff dl {gap:16px;margin-top:22px}
+  .handoff dd {margin-top:4px}
+  .questions dd {max-width:42em}
+  .site-footer .brand {font-size:20px;gap:8px}
+  .site-footer .brand img {width:32px}
+  .footer-main {gap:36px}
+}
+@media(max-width:880px) and (min-width:701px) {
+  .hero {min-height:400px}
+  .lead {padding-block:48px}
+  .pitch p {max-width:19em}
+  .cover {object-position:74% 50%}
+}
+@media(max-width:760px){
+  .progress {grid-template-columns:1fr;gap:26px}
+  .arrival {height:auto;aspect-ratio:1.7}
+  .arrival img {object-position:50% 47%}
+  .handoff dd {max-width:none}
+  .handoff dl {gap:22px}
+}
+@media(max-width:700px) {
+  :root {
+    --gutter:clamp(20px,6vw,32px);--space:56px;--display:clamp(38px,10.8vw,54px);
+    --title:clamp(27px,7.15vw,36px);--subtitle:21px;
+  }
+  .hero {min-height:0;display:flex;align-items:flex-end;padding-top:clamp(205px,60vw,320px)}
+  .cover {height:clamp(300px,83vw,430px);object-position:94% 15%}
+  .hero::after {
+    background:linear-gradient(180deg,rgba(10,25,41,0) 45%,rgba(10,25,41,.57) 72%,#0a1929 100%); /* taste-skill-ignore 可读性所需的中性色照片遮罩 */
+    height:clamp(300px,83vw,430px);
+  }
+  .lead {padding-block:0 var(--bar-height)}
+  .pitch p {font-size:16px;max-width:21em;margin:20px 0 26px;line-height:1.8}
+  .brand {font-size:18px;gap:6px}
+  .brand img {width:28px}
+  .process h2 {margin-bottom:26px}
+  .sequence {gap:4px}
+  .frame {aspect-ratio:1.22}
+  .process ol {grid-template-columns:1fr;gap:26px;margin-top:26px}
+  .process li {margin:0;padding:0}
+  .process p {margin-top:6px}
+  .analysis .chapter,.questions .chapter {gap:30px}
+  .analysis h2 {line-height:1.3}
+  .analysis h2 br {display:block}
+  .evidence dl {gap:14px;margin-top:16px}
+  .evidence dl>div {grid-template-columns:5.7em 1fr}
+  .questions dl {gap:24px}
+  .questions dt {font-size:19px}
+  .questions dd {margin-top:6px}
+  .site-footer {padding:40px 0 26px}
+  .footer-main {display:grid;grid-template-columns:auto auto;justify-content:space-between;gap:24px 12px}
+  .site-footer .brand {grid-column:1/-1}
+  .site-footer nav:first-of-type {grid-template-columns:auto}
+  .site-footer nav {gap:4px}
+  .site-footer nav a {min-height:38px}
+  .footer-base {margin-top:32px;gap:14px}
+}
+@media(max-width:374px){
+  :root {--gutter:18px;--space:46px}
+  .brand {font-size:16px}
+  .brand img {width:25px}
+  .process {padding-top:28px}
+  .process h2 {margin-bottom:18px}
+  .process ol {gap:18px;margin-top:22px}
+  .site-footer nav {font-size:15px}
+  .evidence dl>div {grid-template-columns:1fr;gap:2px}
+}
+
+@media(max-width:319px){
+  :root {--gutter:14px;--title:24px}
+  .brand {font-size:15px;gap:4px}
+  .brand img {width:22px}
+  .pitch p span {display:inline}
+  .footer-main {grid-template-columns:1fr}
+}
+@media(min-width:2200px){
+  .cover {object-position:70% 10%}
+}
+
+/* 为阅读留出时间，首屏在一秒内完成，切换系统动效偏好时立即回到静态版。 */
+@media(prefers-reduced-motion:no-preference) {
+  html {scroll-behavior:smooth}
+  /* 键盘从屏外移焦到页尾时，鼠标操作后的首次聚焦可能早于 :focus-visible。避免聚焦滚动覆盖锚点跳转。 */
+  html:has(.site-footer a:focus) {scroll-behavior:auto}
+  a,.btn,.menu {transition:color .2s,background-color .2s,transform .2s}
+  :is(a,.btn) svg {transition:transform .26s var(--ease)}
+  .btn:hover:not(:disabled) svg {transform:translateX(4px)}
+  .btn:active:not(:disabled),.login:active,.menu:active {transform:scale(.97)}
+  .site-footer .back:hover svg {transform:translateY(-3px)}
+  .cover {animation:settle-in 4s ease-out backwards;transform-origin:73% 33%}
+  .pitch h1 > span > span {animation:raise-title .8s var(--ease) backwards}
+  .pitch h1 > span+span > span {animation-delay:75ms}
+  .pitch p,.pitch .btn {animation:rise .6s var(--ease) .1s backwards}
+  .pitch .btn {animation-delay:.17s}
+  .arrived {animation:rise .56s var(--ease) backwards}
+  .process li:nth-child(2).arrived {animation-delay:65ms}
+  .process li:nth-child(3).arrived {animation-delay:130ms}
+  .sequence.arrived img,.arrival.arrived img {animation:settle-in 1.3s var(--ease) backwards}
+  @keyframes raise-title {from {transform:translateY(92%);opacity:.25}}
+  @keyframes rise {from {transform:translateY(16px);opacity:.52}}
+  @keyframes settle-in {from {transform:scale(1.035)}}
+}
+@media(max-width:700px){.cover {transform-origin:72% 100%}}
+@media print {
+  :root {--space:28px;--bar-height:0px;--gutter:0px}
+  * {animation:none!important;transition:none!important;print-color-adjust:exact}
+  .top,.btn,.site-footer nav,.footer-base .back,#demo form {display:none}
+  .hero,.analysis,.site-footer {break-inside:avoid}
+  .progress,.handoff dl>div,.questions dl>div,.process {break-inside:avoid}
+}

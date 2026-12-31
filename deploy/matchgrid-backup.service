@@ -1,0 +1,10 @@
+[Unit]
+Description=MatchGrid verified SQLite and private files backup
+
+[Service]
+Type=oneshot
+User=matchgrid
+WorkingDirectory=/opt/matchgrid
+EnvironmentFile=/etc/matchgrid/runtime.env
+UMask=0077
+ExecStart=/opt/matchgrid/.venv/bin/python -m api.app.scheduled_backup
